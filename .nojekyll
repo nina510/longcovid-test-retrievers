@@ -1,0 +1,4 @@
+# Prevent Jekyll processing
+# This file tells GitHub Pages to skip Jekyll processing
+# which can cause issues with file paths and underscores in filenames
+

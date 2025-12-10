@@ -337,14 +337,23 @@
 
         // Load JSON data
         async function loadData() {
+            // Get base path for GitHub Pages (handles both root and subdirectory deployments)
+            const basePath = window.location.pathname.split('/').slice(0, -1).join('/') || '';
+            const jsonPath = basePath ? `${basePath}/naive_rag_retriever_comparison_results.json` : 'naive_rag_retriever_comparison_results.json';
+            
             try {
-                const response = await fetch('naive_rag_retriever_comparison_results.json');
+                const response = await fetch(jsonPath);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
                 resultsData = await response.json();
                 populateQuestionSelector();
             } catch (error) {
                 document.getElementById('comparisonContainer').innerHTML = 
-                    '<div class="error">Error: Unable to load data file. Please ensure naive_rag_retriever_comparison_results.json is in the same directory.</div>';
+                    '<div class="error">Error: Unable to load data file. Please ensure naive_rag_retriever_comparison_results.json is in the same directory.<br>Error details: ' + error.message + '</div>';
                 console.error('Error loading data:', error);
+                console.error('Attempted path:', jsonPath);
+                console.error('Base path:', basePath);
             }
         }
 
